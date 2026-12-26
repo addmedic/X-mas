@@ -1,0 +1,4 @@
+__pycache__/
+.playwright-mcp/
+client_secret*.json
+*.eml

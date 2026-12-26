@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>AI 자료실</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>AI 자료실</h1>
+      <p>Google Drive <b>ai</b> 폴더의 발표 자료와 문서</p>
+      <div class="hero-row">
+        <span id="synced" class="chip"></span>
+        <button id="addButton" class="btn" type="button">＋ 파일 넣기</button>
+        <button id="startButton" class="btn" type="button" hidden>로그인하고 올리기</button>
+        <input id="fileInput" type="file" multiple hidden>
+        <a id="folderLink" class="btn light" target="_blank" rel="noopener">Drive 폴더 열기</a>
+      </div>
+      <label class="option"><input id="convert" type="checkbox" checked> PPT는 Google 슬라이드로 변환</label>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="viewerSection" hidden>
+      <h2>슬라이드</h2>
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <div class="viewer"><iframe id="viewer" title="슬라이드 미리보기" allowfullscreen></iframe></div>
+      <div class="viewer-info">
+        <p id="viewerDesc"></p>
+        <a id="viewerOpen" class="btn" target="_blank" rel="noopener">새 창에서 열기</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>전체 파일</h2>
+        <input id="search" type="search" placeholder="파일 이름 검색" aria-label="파일 이름 검색">
+      </div>
+      <div id="files" class="grid"></div>
+      <p id="empty" class="empty" hidden>표시할 파일이 없습니다.</p>
+    </section>
+
+    <section>
+      <details id="live">
+        <summary>Drive 폴더 실시간 보기</summary>
+        <p class="hint">폴더 접근 권한이 있는 Google 계정으로 로그인한 브라우저에서만 보입니다.</p>
+        <iframe id="liveFrame" title="Drive ai 폴더"></iframe>
+      </details>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="upload.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async></script>
+</body>
+</html>
